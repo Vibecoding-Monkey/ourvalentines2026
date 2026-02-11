@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Be My Valentine</title>
+
+<!-- Romantic handwritten font -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background-color: #000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Image container */
+    .image-container {
+        position: relative;
+        max-height: 90vh;
+        max-width: 95vw;
+    }
+
+   .image-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-container img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+    border-radius: 12px;
+}
+
+
+    /* Caption inside image */
+    .caption {
+        position: absolute;
+        top: 20px;
+        width: 100%;
+        text-align: center;
+        font-family: 'Dancing Script', cursive;
+        font-size: 44px;
+        font-weight: 700;
+        color: #fffbe6;
+        text-shadow:
+            0 0 6px rgba(255, 215, 100, 0.7),
+            0 0 14px rgba(255, 215, 100, 0.5),
+            0 4px 12px rgba(0, 0, 0, 0.9);
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    /* Buttons inside image */
+    .buttons {
+        position: absolute;
+        bottom: 40px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        z-index: 2;
+    }
+
+    /* Glass style buttons */
+    button {
+        font-size: 20px;
+        padding: 12px 30px;
+        border-radius: 14px;
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+
+        color: #fff;
+        transition: all 0.3s ease;
+    }
+
+    /* YES button glow */
+    #yesBtn {
+        box-shadow: 0 0 10px rgba(255, 215, 120, 0.5);
+    }
+
+    #yesBtn:hover {
+        background: rgba(255, 215, 120, 0.25);
+        box-shadow: 0 0 20px rgba(255, 215, 120, 0.8);
+        transform: scale(1.08);
+    }
+
+    /* NO button */
+    #noBtn {
+        position: relative;
+    }
+
+    #noBtn:hover {
+        transform: scale(1.05);
+    }
+
+    /* Heart animation */
+    .heart {
+        position: absolute;
+        bottom: 20px;
+        font-size: 26px;
+        animation: floatUp 3s ease-in forwards;
+        pointer-events: none;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-220px) scale(1.8);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="image-container">
+
+    <img id="mainImage" src="forest_walk.gif">
+
+    <div class="caption" id="captionText">
+        Baby, will you be my Valentine 💖
+    </div>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+
+</div>
+
+<!-- Romantic Music -->
+<audio id="bgMusic" loop>
+    <source src="munbe_vaa.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const caption = document.getElementById("captionText");
+    const image = document.getElementById("mainImage");
+    const music = document.getElementById("bgMusic");
+
+    /* No button runs away */
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+        noBtn.style.position = "absolute";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    /* Yes button click */
+    yesBtn.addEventListener("click", () => {
+
+        // Change image
+        image.src = "rustic-studio-portrait.png";
+
+        // Change caption
+        caption.innerText = "Wow Baby, Love you 💛";
+
+        // Play music
+        music.volume = 0.6;
+        music.play();
+
+        // Floating hearts
+        for (let i = 0; i < 14; i++) {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+    });
+</script>
+
+</body>
+</html>
